@@ -51,10 +51,10 @@ export default function Rekap() {
         sub="Ringkasan penjualan, metode pembayaran, pengeluaran, dan keuntungan harian"
         icon={<IconBarChart size={22} />}
         kanan={
-          <div className="input-icon-wrap" style={{ width: 195 }}>
-            <IconCalendar size={16} className="input-icon-kiri" />
+          <div className="filter-tanggal-wrap">
             <input
               type="date"
+              className="filter-tanggal-input"
               max={hariIni}
               value={tanggal}
               onChange={(e) => setTanggal(e.target.value || hariIni)}

@@ -136,7 +136,7 @@ export default function Rekapan() {
 
       {/* Kontrol Periode & Tab */}
       <div className="panel" style={{ marginBottom: 18 }}>
-        <div className="baris-filter" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="bar-filter" style={{ marginBottom: 0, justifyContent: 'space-between', alignItems: 'center' }}>
           <div className="grup-tombol-segmen">
             {[
               ['harian', 'Harian'],
@@ -156,10 +156,10 @@ export default function Rekapan() {
           </div>
 
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <div className="input-icon-wrap" style={{ width: 190 }}>
-              <IconCalendar size={16} className="input-icon-kiri" />
+            <div className="filter-tanggal-wrap">
               <input
                 type="date"
+                className="filter-tanggal-input"
                 max={hariIni}
                 value={tanggal}
                 onChange={(e) => setTanggal(e.target.value || hariIni)}

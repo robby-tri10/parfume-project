@@ -88,23 +88,21 @@ export default function Pengguna() {
         />
       </div>
 
-      <div className="panel" style={{ marginBottom: 18 }}>
-        <div className="baris-filter">
-          <div className="input-icon-wrap" style={{ flex: 1, minWidth: 220 }}>
-            <IconSearch size={16} className="input-icon-kiri" />
-            <input
-              type="text"
-              placeholder="Cari nama atau username..."
-              value={cari}
-              onChange={(e) => setCari(e.target.value)}
-            />
-          </div>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">Semua Status</option>
-            <option value="aktif">Aktif</option>
-            <option value="nonaktif">Nonaktif</option>
-          </select>
+      <div className="bar-filter" style={{ marginBottom: 18 }}>
+        <div className="input-icon-wrap cari-wrap">
+          <IconSearch size={16} className="input-inner-icon" />
+          <input
+            type="search"
+            placeholder="Cari nama atau username..."
+            value={cari}
+            onChange={(e) => setCari(e.target.value)}
+          />
         </div>
+        <select value={status} onChange={(e) => setStatus(e.target.value)} style={{ minWidth: 165 }}>
+          <option value="">Semua Status</option>
+          <option value="aktif">Aktif</option>
+          <option value="nonaktif">Nonaktif</option>
+        </select>
       </div>
 
       {galat && (

@@ -6,13 +6,14 @@ import { Kepala, StatCard } from '../components/ui';
 import {
   IconAlertCircle,
   IconArrowRight,
-  IconCalendar,
   IconCheckCircle,
   IconFileText,
+  IconFilter,
   IconHistory,
   IconPencil,
   IconReceipt,
   IconSearch,
+  IconX,
 } from '../components/icons';
 
 const LABEL_METODE = {
@@ -127,34 +128,53 @@ export default function Riwayat() {
 
       {/* Filter Toolbar (L-16) */}
       <div className="panel" style={{ marginBottom: 18 }}>
-        <div className="baris-filter" style={{ marginBottom: 12 }}>
-          <div className="input-icon-wrap" style={{ flex: 2, minWidth: 220 }}>
-            <IconSearch size={16} className="input-icon-kiri" />
+        <div className="bar-filter" style={{ marginBottom: 12 }}>
+          <div className="input-icon-wrap cari-wrap">
+            <IconSearch size={16} className="input-inner-icon" />
             <input
-              type="text"
+              type="search"
               placeholder="Cari No. Invoice, nama pembeli, atau no. WhatsApp..."
               value={cari}
               onChange={(e) => setCari(e.target.value)}
+              aria-label="Cari transaksi"
             />
+            {cari && (
+              <button
+                type="button"
+                className="input-clear-btn"
+                onClick={() => setCari('')}
+                aria-label="Hapus pencarian"
+              >
+                <IconX size={14} />
+              </button>
+            )}
           </div>
-          <select value={metode} onChange={(e) => setMetode(e.target.value)}>
-            <option value="">Semua Metode</option>
-            <option value="tunai">Tunai</option>
-            <option value="qris">QRIS</option>
-            <option value="transfer">Transfer Bank</option>
-            <option value="tempo">Tempo</option>
-          </select>
-          <select value={statusTampil} onChange={(e) => setStatusTampil(e.target.value)}>
-            <option value="">Semua Status</option>
-            <option value="lunas">Lunas</option>
-            <option value="belum_lunas">Belum Lunas (Tempo)</option>
-            <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
-            <option value="menunggu_konfirmasi">Menunggu Konfirmasi</option>
-            <option value="dibatalkan">Dibatalkan</option>
-          </select>
+
+          <div className="input-icon-wrap filter-select-wrap" style={{ minWidth: 170 }}>
+            <IconFilter size={15} className="input-inner-icon" />
+            <select value={metode} onChange={(e) => setMetode(e.target.value)} aria-label="Filter metode pembayaran">
+              <option value="">Semua Metode</option>
+              <option value="tunai">Tunai</option>
+              <option value="qris">QRIS</option>
+              <option value="transfer">Transfer Bank</option>
+              <option value="tempo">Tempo</option>
+            </select>
+          </div>
+
+          <div className="input-icon-wrap filter-select-wrap" style={{ minWidth: 210 }}>
+            <IconFilter size={15} className="input-inner-icon" />
+            <select value={statusTampil} onChange={(e) => setStatusTampil(e.target.value)} aria-label="Filter status pembayaran">
+              <option value="">Semua Status</option>
+              <option value="lunas">Lunas</option>
+              <option value="belum_lunas">Belum Lunas (Tempo)</option>
+              <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
+              <option value="menunggu_konfirmasi">Menunggu Konfirmasi</option>
+              <option value="dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
         </div>
 
-        <div className="baris-filter" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="bar-filter" style={{ marginBottom: 0, alignItems: 'center', justifyContent: 'space-between' }}>
           <div className="grup-tombol-segmen">
             {[
               ['', 'Semua Tipe'],
@@ -180,21 +200,21 @@ export default function Riwayat() {
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div className="input-icon-wrap" style={{ width: 165 }}>
-              <IconCalendar size={15} className="input-icon-kiri" />
+            <div className="filter-tanggal-wrap">
               <input
                 type="date"
                 aria-label="Tanggal mulai"
+                className="filter-tanggal-input"
                 value={mulai}
                 onChange={(e) => setMulai(e.target.value)}
               />
             </div>
             <span className="redup">s/d</span>
-            <div className="input-icon-wrap" style={{ width: 165 }}>
-              <IconCalendar size={15} className="input-icon-kiri" />
+            <div className="filter-tanggal-wrap">
               <input
                 type="date"
                 aria-label="Tanggal akhir"
+                className="filter-tanggal-input"
                 value={sampai}
                 onChange={(e) => setSampai(e.target.value)}
               />
@@ -212,7 +232,7 @@ export default function Riwayat() {
                   setSampai('');
                 }}
               >
-                Reset
+                Reset Filter
               </button>
             )}
           </div>
